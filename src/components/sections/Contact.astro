@@ -1,0 +1,25 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  paragraphs?: string[];
+  pillars?: string;
+}
+
+const {
+  id = "contact",
+  eyebrow,
+  title = "Contacto",
+  paragraphs = [],
+  pillars = "",
+} = Astro.props;
+---
+
+<section id={id} class="contact-section" aria-labelledby="contact-heading">
+<h2>Let's create something meaningful.</h2>
+</section>
+
+<style>
+
+</style>
