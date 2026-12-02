@@ -118,9 +118,6 @@ const accessKey = import.meta.env.ACCESS_KEY;
 
 <style>
   .contact-section {
-    --grid-line: color-mix(in srgb, var(--color-woods) 35%, transparent);
-    --panel-tint: color-mix(in srgb, var(--color-woods) 6%, transparent);
-
     background-color: var(--color-moon);
     color: var(--color-granola);
     padding: var(--section-padding);
@@ -204,7 +201,7 @@ const accessKey = import.meta.env.ACCESS_KEY;
     border: none;
     border-radius: 0;
     scroll-margin-top: var(--size-11);
-    transition: background-color 0.25s var(--ease-3);
+    transition: background-color var(--transition-ui);
   }
 
   .form-row textarea {
@@ -214,10 +211,10 @@ const accessKey = import.meta.env.ACCESS_KEY;
 
   .form-row input:focus-visible,
   .form-row textarea:focus-visible {
-    outline: var(--border-size-2) solid var(--color-granola);
+    outline: var(--focus-ring);
     outline-offset: -2px;
-    background-color: color-mix(in srgb, var(--color-woods) 14%, transparent);
-  }
+    background-color: var(--panel-tint-hover);
+   }
 
   /* Bottom Action Bar */
   .form-footer {
@@ -251,7 +248,7 @@ const accessKey = import.meta.env.ACCESS_KEY;
     border-radius: 0;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.25s var(--ease-3), color 0.25s var(--ease-3);
+    transition: background-color var(--transition-ui), color var(--transition-ui);
   }
 
   .submit-btn:hover,
@@ -261,8 +258,13 @@ const accessKey = import.meta.env.ACCESS_KEY;
   }
 
   .submit-btn:focus-visible {
-    outline: var(--border-size-2) solid var(--color-granola);
+    outline: var(--focus-ring);
     outline-offset: -2px;
+  }
+
+.submit-btn:active:not(:disabled) {
+    background-color: var(--active-surface);
+    color: var(--color-granola);
   }
 
   .submit-btn:disabled {
@@ -313,7 +315,7 @@ const accessKey = import.meta.env.ACCESS_KEY;
     text-decoration: none;
     border-bottom: var(--border-size-1) solid color-mix(in srgb, var(--color-granola) 45%, transparent);
     padding-bottom: var(--size-1);
-    transition: border-color 0.25s var(--ease-3);
+    transition: border-color var(--transition-ui), color var(--transition-ui);
     word-break: break-word;
   }
 
@@ -322,9 +324,9 @@ const accessKey = import.meta.env.ACCESS_KEY;
     border-bottom-color: var(--color-granola);
   }
 
-  .direct-link:focus-visible {
-    outline: var(--border-size-2) solid var(--color-granola);
-    outline-offset: var(--size-1);
+  .direct-link:active {
+    color: var(--active-ink);
+    border-bottom-color: var(--active-ink);
   }
 
   /* Tablet & Mobile Stack */
@@ -369,12 +371,5 @@ const accessKey = import.meta.env.ACCESS_KEY;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .direct-link,
-    .form-row input,
-    .form-row textarea,
-    .submit-btn {
-      transition: none;
-    }
-  }
+
 </style>

@@ -33,6 +33,15 @@
 
   --max-width: 1400px;
   --section-padding: var(--spacing-y) var(--spacing-x);
+
+  --grid-line: color-mix(in srgb, var(--color-woods) 35%, transparent);
+  --panel-tint: color-mix(in srgb, var(--color-woods) 6%, transparent);
+  --panel-tint-hover: color-mix(in srgb, var(--color-woods) 14%, transparent);
+
+  --transition-ui: 0.25s var(--ease-3);
+  --focus-ring: var(--border-size-2) solid var(--color-granola);
+  --active-surface: color-mix(in srgb, var(--color-woods) 24%, transparent);
+  --active-ink: color-mix(in srgb, var(--color-granola) 78%, var(--color-moon));
 }
 
 
@@ -136,4 +145,15 @@ font-family: var(--font-heading);
   color: var(--color-granola);
   opacity: 0.85;
   margin: 0;
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--size-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-ui: 0s;
+  }
 }
