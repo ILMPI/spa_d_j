@@ -39,7 +39,7 @@ const accessKey = import.meta.env.ACCESS_KEY;
         class="contact-form"
       >
         <input type="hidden" name="access_key" value={accessKey} />
-        <input type="hidden" name="subject" value="Nuevo mensaje desde la web" />
+        
         <input
           type="checkbox"
           name="botcheck"
@@ -72,6 +72,43 @@ const accessKey = import.meta.env.ACCESS_KEY;
             autocomplete="email"
             required
           />
+        </div>
+
+        <div
+          class="form-row form-row-topic"
+          role="radiogroup"
+          aria-labelledby="contact-topic-label"
+        >
+          <span id="contact-topic-label" class="row-label">Asunto</span>
+          <div class="radio-options">
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="subject"
+                value="Consulta web — General"
+                checked
+              />
+              <span>General</span>
+            </label>
+
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="subject"
+                value="Consulta web — Business & Corporate"
+              />
+              <span>Business &amp; Corporate</span>
+            </label>
+
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="subject"
+                value="Consulta web — Culture & Creative"
+              />
+              <span>Culture &amp; Creative</span>
+            </label>
+          </div>
         </div>
 
         <div class="form-row form-row-message">
@@ -175,7 +212,8 @@ const accessKey = import.meta.env.ACCESS_KEY;
     flex: 1;
   }
 
-  .form-row label {
+  .form-row > label,
+  .form-row > .row-label {
     display: flex;
     align-items: flex-start;
     padding: var(--size-4) var(--size-fluid-3);
@@ -187,8 +225,8 @@ const accessKey = import.meta.env.ACCESS_KEY;
     color: var(--color-granola);
   }
 
-  .form-row input,
-  .form-row textarea {
+  .form-row > input,
+  .form-row > textarea {
     width: 100%;
     height: 100%;
     box-sizing: border-box;
@@ -209,12 +247,74 @@ const accessKey = import.meta.env.ACCESS_KEY;
     min-height: 10rem;
   }
 
-  .form-row input:focus-visible,
-  .form-row textarea:focus-visible {
+  .form-row > input:focus-visible,
+  .form-row > textarea:focus-visible {
     outline: var(--focus-ring);
     outline-offset: -2px;
     background-color: var(--panel-tint-hover);
    }
+
+   .radio-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+  }
+
+  .radio-option {
+    position: relative;
+    display: flex;
+    cursor: pointer;
+  }
+
+  .radio-option + .radio-option {
+    border-left: var(--border-size-1) solid var(--grid-line);
+  }
+
+  .radio-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+    scroll-margin-top: var(--size-11);
+  }
+
+  .radio-option span {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--size-4) var(--size-3);
+    background-color: transparent;
+    color: var(--color-granola);
+    font-family: var(--font-body);
+    font-size: var(--font-size-0);
+    letter-spacing: var(--font-letterspacing-2);
+    transition:
+      background-color var(--transition-ui),
+      color var(--transition-ui);
+  }
+
+  .radio-option:hover span {
+    background-color: var(--panel-tint-hover);
+  }
+
+  .radio-option:active span {
+    background-color: var(--active-surface);
+  }
+
+  .radio-option input:checked + span {
+    background-color: var(--color-granola);
+    color: var(--color-moon);
+    font-weight: 500;
+  }
+
+  .radio-option input:focus-visible + span {
+    outline: var(--focus-ring);
+    outline-offset: -2px;
+  }
 
   /* Bottom Action Bar */
   .form-footer {
@@ -350,14 +450,29 @@ const accessKey = import.meta.env.ACCESS_KEY;
       grid-template-columns: 1fr;
     }
 
-    .form-row label {
+    .form-row > label,
+    .form-row > .row-label {
       border-right: none;
       padding-bottom: var(--size-1);
     }
 
-    .form-row input,
-    .form-row textarea {
-      padding-top: var(--size-1);
+.form-row > input,
+    .form-row > textarea {
+      padding-top: var(--size-2);
+    }
+
+    .form-row > .row-label {
+      padding-bottom: var(--size-3);
+    }
+
+    .radio-options {
+      grid-template-columns: 1fr;
+      border-top: var(--border-size-1) solid var(--grid-line);
+    }
+
+    .radio-option + .radio-option {
+      border-left: none;
+      border-top: var(--border-size-1) solid var(--grid-line);
     }
 
     .form-footer {
