@@ -16,7 +16,8 @@
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
-    "astro": "^7.4.0"
+    "astro": "^7.4.0",
+    "open-props": "^1.7.23"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
