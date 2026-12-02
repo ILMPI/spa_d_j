@@ -35,3 +35,7 @@ pnpm-debug.log*
 
 # Vitest reports and artifacts
 .vitest/*.deb
+
+#environment variables
+.env
+.env.*
