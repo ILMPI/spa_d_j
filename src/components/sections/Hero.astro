@@ -38,10 +38,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       <p class="hero-description">
         CREATIVIDAD, RIGOR Y EMOCIÓN AL SERVICIO<br/>DE GRANDES HISTORIAS.
       </p>
-
+<!-- 
       <a href="#proyectos" class="btn-outline">
         VER PROYECTOS <span class="arrow">&rarr;</span>
-      </a>
+      </a> -->
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn-outline">VER PROYECTOS <span class="arrow">&rarr;</span></a>
+        <a href="#contacto" class="btn-outline">CONTACTAR <span class="arrow">&rarr;</span></a>
+      </div>
     </div>
 
   </div>
@@ -220,6 +224,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     height: 1px;
     width: 24px;
     background-color: var(--color-granola);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-3);
   }
 
 
