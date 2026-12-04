@@ -7,6 +7,7 @@ interface Props {
   email?: string;
   location?: string;
   responseNote?: string;
+  editorialNote?: string;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   email = "contacto@ejemplo.com",
   location = "España · Proyectos nacionales e internacionales",
   responseNote = "Respuesta habitual en 24–48 horas laborables.",
+  editorialNote = "Cada proyecto parte de una conversación directa entre criterio empresarial y sensibilidad cultural.",
 } = Astro.props;
 
 const accessKey = import.meta.env.ACCESS_KEY;
@@ -59,6 +61,8 @@ const accessKey = import.meta.env.ACCESS_KEY;
             name="name"
             type="text"
             autocomplete="name"
+            placeholder=" "
+            pattern=".*\S.*"
             required
           />
         </div>
@@ -70,6 +74,7 @@ const accessKey = import.meta.env.ACCESS_KEY;
             name="email"
             type="email"
             autocomplete="email"
+            placeholder=" "
             required
           />
         </div>
@@ -117,6 +122,7 @@ const accessKey = import.meta.env.ACCESS_KEY;
             id="contact-message"
             name="message"
             rows="6"
+            placeholder=" "
             required
           ></textarea>
         </div>
@@ -131,6 +137,45 @@ const accessKey = import.meta.env.ACCESS_KEY;
 
       <!-- Right Column: Direct Contact -->
       <aside class="contact-info" aria-label="Contacto directo">
+        {editorialNote && (
+        <figure class="editorial-signoff">
+            <div class="editorial-phrase">
+              <p>{editorialNote}</p>
+            </div>
+            <figcaption class="editorial-attribution">
+              <span class="sr-only">— Dalton Jáuregui</span>
+              <svg
+                class="signature-svg"
+                viewBox="0 0 410 390"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+<!-- Dalton -->
+              <path d="M78 90 C72 125, 64 162, 56 188 C50 198, 38 194, 42 182 C48 168, 82 188, 112 188 C140 188, 150 148, 138 114 C126 82, 88 76, 62 94 C50 102, 56 116, 72 114" />
+              <path d="M168 164 C152 160, 146 184, 162 186 C174 188, 180 172, 178 164 L180 188" />
+              <path d="M192 188 C208 156, 236 108, 244 92 C248 84, 236 88, 228 110 C218 138, 214 174, 226 188" />
+              <path d="M238 188 C254 158, 276 116, 286 98 C278 126, 268 168, 274 190" />
+              <path d="M244 128 Q302 120 356 116" />
+              <path d="M304 162 C288 162, 284 188, 302 190 C318 192, 324 166, 304 162 Z" />
+              <path d="M330 190 L336 164 C344 160, 356 162, 356 174 L354 190 C356 194, 366 192, 376 184" />
+              <!-- Jáuregui -->
+              <path d="M88 238 C104 214, 146 210, 148 228 C150 242, 134 252, 126 274 C116 300, 108 326, 94 338 C80 348, 64 338, 70 322 C76 308, 104 300, 146 294" />
+              <path d="M184 274 C166 270, 162 296, 180 298 C192 298, 198 282, 196 274 L198 298" />
+              <path d="M164 256 L196 238" />
+              <path d="M210 276 L210 294 C210 300, 226 300, 232 288 L232 276 L234 298" />
+              <path d="M246 298 L246 278 C252 274, 262 274, 268 278" />
+              <path d="M274 288 C288 288, 294 278, 284 274 C272 272, 268 294, 282 298 C290 300, 296 296, 300 292" />
+              <path d="M324 278 C310 274, 304 294, 318 296 C326 296, 330 286, 330 278 L328 324 C326 342, 310 346, 302 336 C296 328, 314 312, 340 298" />
+              <path d="M344 278 L344 294 C344 300, 358 300, 364 288 L364 278 L366 298" />
+              <path d="M380 278 L380 298" />
+              <path d="M381 259 L383 262" />
+              <!-- Flourish: connected exit loop from final i -->
+              <path d="M380 298 C392 316, 398 342, 376 354 C318 378, 155 382, 92 366 C74 360, 82 348, 114 352 C142 355, 175 362, 210 362" />
+            </svg>
+          </figcaption>
+        </figure>
+)}
         <div class="panel-header">
           <h3 class="panel-title">Contacto directo</h3>
         </div>
@@ -282,7 +327,7 @@ const accessKey = import.meta.env.ACCESS_KEY;
     scroll-margin-top: var(--size-11);
   }
 
-  .radio-option span {
+ .radio-option span {
     width: 100%;
     display: flex;
     align-items: center;
@@ -293,7 +338,6 @@ const accessKey = import.meta.env.ACCESS_KEY;
     color: var(--color-granola);
     font-family: var(--font-body);
     font-size: var(--font-size-0);
-    font-weight: 500;
     letter-spacing: var(--font-letterspacing-2);
     transition:
       background-color var(--transition-ui),
@@ -431,8 +475,77 @@ const accessKey = import.meta.env.ACCESS_KEY;
     border-bottom-color: var(--active-ink);
   }
 
+  .editorial-signoff {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--size-3);
+    padding: var(--size-fluid-4) var(--size-fluid-3) 0;
+  }
+
+  .editorial-phrase {
+    position: relative;
+    margin: 0;
+    max-width: 32ch;
+  }
+
+  .editorial-phrase p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--font-size-1);
+    font-style: italic;
+    line-height: var(--font-lineheight-3);
+    color: var(--color-granola);
+  } 
+
+  .editorial-attribution {
+    align-self: flex-start;
+    margin-right: 0;
+  }
+
+  .editorial-attribution .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .signature-svg {
+    display: block;
+    width: clamp(9.5rem, 13vw, 12rem);
+    height: auto;
+    color: var(--color-granola);
+    transform: rotate(-8deg);
+    transform-origin: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .signature-svg path {
+    stroke: currentColor;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   /* Tablet & Mobile Stack */
   @media (max-width: 900px) {
+
+    .editorial-attribution {
+      align-self: flex-end;
+      margin-right: var(--size-fluid-2);
+    }
+
+    .signature-svg {
+      transform: rotate(-10deg);
+    }
+
     .contact-grid {
       grid-template-columns: 1fr;
     }
