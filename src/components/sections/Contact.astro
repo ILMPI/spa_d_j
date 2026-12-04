@@ -603,4 +603,18 @@ const accessKey = import.meta.env.ACCESS_KEY;
 
 
 </style>
+<script>
+    const form = document.getElementById("contact-form");
 
+    if (form instanceof HTMLFormElement){
+      form.addEventListener("formdata", (event)=> {
+        const formData = event.formData;
+        const topic = String(formData.get("subject") ?? "Consulta web").trim();
+        const senderName = String(formData.get("name") ?? "").trim();
+
+        if(senderName) {
+          formData.set("subject", `${topic} (${senderName})`);
+        }
+      });
+    }
+</script>
