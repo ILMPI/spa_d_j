@@ -1,9 +1,45 @@
 ---
+import DiamondIcon from "./ui/DiamondIcon.astro";
+
 interface Props {
   tagline?: string;
+  brandName?: string;
+  legalLabel?: string;
+  legalNoticeLabel?: string;
+  legalNoticeHref?: string;
+  privacyLabel?: string;
+  privacyHref?: string;
+  sitemapLabel?: string;
+  sitemapHref?: string;
+  creditPrefix?: string;
+  creditName?: string;
+  creditHref?: string;
 }
 
-const { tagline } = Astro.props;
+const { 
+tagline = "BUENAS HISTORIAS · GRAN IMPACTO",
+  brandName = "Dalton Jáuregui",
+  legalLabel = "Información legal",
+  legalNoticeLabel = "Aviso legal",
+  legalNoticeHref = "/aviso-legal",
+  privacyLabel = "Privacidad",
+  privacyHref = "/privacidad",
+  sitemapLabel = "Sitemap",
+  sitemapHref="/sitemap",
+  creditPrefix = "Desarrollado por",
+  creditName = "M&S",
+  creditHref = "https://google.com",
+} = Astro.props;
+
+const currentYear = new Date().getFullYear();
+
+const taglineParts = tagline
+  ? tagline
+      .split("·")
+      .map((part) => part.trim())
+      .filter(Boolean)
+  : [];
+
 ---
 
 <footer class="site-footer">
@@ -17,84 +53,181 @@ const { tagline } = Astro.props;
     </div>
     
     <div class="footer-line"></div>
-    
-    <div class="marquee-text">
-      BUENAS HISTORIAS · GRAN IMPACTO
-      <span class="line-short"></span>
+
+    {taglineParts.length > 0 && (
+      <p class="footer-tagline">
+        {taglineParts.map((part, index) => (
+          <>
+            {index > 0 && <DiamondIcon />}
+            <span>{part}</span>
+          </>
+        ))}
+      </p>
+    )}
     </div>
-  </div>
-    {tagline && <p>{tagline}</p>}
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© {currentYear} {brandName}</p>
+
+      <nav class="footer-legal" aria-label={legalLabel}>
+        <a class="legal-aviso" href={legalNoticeHref}>{legalNoticeLabel}</a>
+        <a class="legal-privacidad" href={privacyHref}>{privacyLabel}</a>
+        <a class="legal-sitemap" href={sitemapHref}>{sitemapLabel}</a>
+      </nav>
+
+      {creditName && (
+        <p class="footer-credit">
+          {creditPrefix && <span>{creditPrefix} </span>}
+          {creditHref ? (
+            <a
+              class="credit-name"
+              href={creditHref}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+            >
+              {creditName}
+            </a>
+          ) : (
+            creditName
+          )}
+        </p>
+      )}
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    
     background-color: var(--color-moon);
     color: var(--color-granola);
-    padding: 1.5rem var(--spacing-x);
+    border-top: var(--border-size-1) solid var(--grid-line);
+    padding: var(--size-4) var(--spacing-x) var(--size-6);
+    font-family: var(--font-body);
   }
 
-    .hero-footer {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 0;
+  .footer-inner {
     max-width: var(--max-width);
-    margin: 0 auto;
+    margin-inline: auto;
     width: 100%;
   }
 
-    .social-links {
+  .hero-footer {
+    position: relative;
+    z-index: 10;
     display: flex;
-    gap: 16px;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--size-4);
+    padding-block: var(--size-5) var(--size-4);
+  }
+
+  .social-links {
+    display: flex;
+    gap: var(--size-3);
     align-items: center;
   }
 
-    .icon-placeholder {
+  .icon-placeholder {
     color: var(--color-granola);
     text-decoration: none;
-    font-family: var(--font-body);
-    font-size: var(--fs-meta);
-    /* opacity: 0.8;
-    transition: opacity 0.2s ease; */
-    opacity: 0.7;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    display: flex;
+    opacity: 0.78;
+    transition:
+      opacity var(--transition-ui),
+      transform var(--transition-ui);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-inline-size: var(--size-7);
+    min-block-size: var(--size-7);
   }
 
   .icon-placeholder:hover {
     opacity: 1;
-    transform: translateY(-2px);
+    transform: translateY(calc(var(--size-1) * -0.5));
   }
 
-  .footer-line {
-    flex: 1;
-    height: 1px;
-    background-color: color-mix(in srgb, var(--color-granola) 30%, transparent);
-    margin: 0 32px;
+  .icon-placeholder:focus-visible {
+    opacity: 1;
+    outline: var(--focus-ring);
+    outline-offset: var(--size-1);
   }
 
-   @media (max-width: 768px) {
+  .footer-tagline {
+    margin: 0;
+    font-size: var(--font-size-fluid-0);
+    letter-spacing: var(--font-letterspacing-3);
+    text-transform: uppercase;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-2);
+  }
 
+  .footer-bottom {
+    display: grid;
+    justify-content: space-between;
+    gap: var(--size-4);
+    align-items: end;
+    grid-template-areas:
+    "copy copy"
+    "legal credit"
+
+  }
+
+  .footer-credit {
+    grid-area: credit;
+  }
+
+
+
+  .footer-copy {
+    grid-area: copy;
+    justify-self: center;
+  }
+
+  .footer-copy,
+  .footer-credit {
+    margin: 0;
+    opacity: 0.78;
+  }
+
+  .footer-legal {
+    grid-area: legal;
+    display: grid;
+  }
+
+  .footer-legal a,
+  .footer-credit a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.78;
+    transition: opacity var(--transition-ui);
+  }
+
+  .footer-legal a:hover,
+  .footer-legal a:focus-visible,
+  .footer-credit a:hover,
+  .footer-credit a:focus-visible {
+    opacity: 1;
+  }
+
+  .footer-legal a:focus-visible,
+  .footer-credit a:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--size-1);
+  }
+
+  /* Desktop Layout Enhancement */
+  @media (min-width: 768px) {
     .hero-footer {
-      /* flex-wrap: wrap; */
-      /* justify-content: center;
-      gap: 16px; */
-      flex-direction: column;
-      justify-content: center;
-      gap: 16px;
-      padding: 16px 0 32px 0;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
     }
 
-        .footer-line {
-      /* margin: 0 16px; */
-      display: none
+    .footer-bottom {
+      grid-template-areas:
+      "legal copy credit"
     }
-
-   }
+  }
 </style>
