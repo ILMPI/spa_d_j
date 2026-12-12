@@ -1,6 +1,7 @@
 ---
 import DiamondIcon from "./ui/DiamondIcon.astro";
 
+
 interface Props {
   tagline?: string;
   brandName?: string;
@@ -25,7 +26,7 @@ tagline = "BUENAS HISTORIAS · GRAN IMPACTO",
   privacyLabel = "Privacidad",
   privacyHref = "/privacidad",
   sitemapLabel = "Sitemap",
-  sitemapHref="/sitemap",
+  sitemapHref="/sitemap-index.xml",
   creditPrefix = "Desarrollado por",
   creditName = "M&S",
   creditHref = "https://google.com",
@@ -43,6 +44,7 @@ const taglineParts = tagline
 ---
 
 <footer class="site-footer">
+  <!-- <img src="../../public/assets/footer-background-floral.png" alt="">-->
   <div class="footer-inner">
 
       <div class="hero-footer">
@@ -98,11 +100,34 @@ const taglineParts = tagline
 
 <style>
   .site-footer {
-    background-color: var(--color-moon);
-    color: var(--color-granola);
+
+
+
+    color: var(--color-woods);
     border-top: var(--border-size-1) solid var(--grid-line);
     padding: var(--size-4) var(--spacing-x) var(--size-6);
     font-family: var(--font-body);
+
+    padding-top: 12.5em;
+    padding-bottom: 6.25em;
+
+    position: relative;
+    isolation: isolate;
+  }
+
+  .site-footer::after{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background: var(--color-granola);
+    inset: 0;
+    opacity: .1;
+
+    background-color: var(--color-granola);
+    background-image: url(public/assets/footer-background-floral-mobile.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-blend-mode: multiply;
   }
 
   .footer-inner {
@@ -219,6 +244,15 @@ const taglineParts = tagline
 
   /* Desktop Layout Enhancement */
   @media (min-width: 768px) {
+
+    .site-footer::after{
+      background-size: unset;
+      background-repeat: repeat;
+     /* background-blend-mode: hard-light;
+     background-color: var(--color-moon); */
+      background-image: url(public/assets/footer-background-floral.png);
+      background-position: bottom -30em right 50%;
+    }
     .hero-footer {
       flex-direction: row;
       justify-content: space-between;
