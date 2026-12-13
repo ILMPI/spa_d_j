@@ -27,10 +27,26 @@ const {
 <style>
   .network-section {
     background-color: var(--color-moon);
-    color: var(--color-granola);
+    color: var(--color-woods);
     padding: var(--section-padding);
     border-top: 1px solid color-mix(in srgb, var(--color-woods) 25%, transparent);
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 5rem;   
+    position: relative;
+    isolation: isolate;
+  }
+
+  .network-section::after{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background-color: var(--color-woods);
+    inset: 0;
+    opacity: .85;
+    background-image:
+      radial-gradient(circle at 35% 50%, transparent 15%, var(--color-moon) 60%),
+      url(/assets/stephen-leonardi-red-curtain.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
   }
 
   .container {
@@ -40,5 +56,16 @@ const {
 
   .network-description {
     max-width: 65ch;
+    line-height: 1.8;
+    /* color: #DCCCB5; */
+    /* font-weight: 500; */
   }
+@media (min-width: 768px) {
+  .network-description {
+    padding-top: 4em;
+    
+  }
+}
+  
+
 </style>
